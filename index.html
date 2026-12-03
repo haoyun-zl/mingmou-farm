@@ -735,6 +735,61 @@ body.theme-pixel .side-card{ border-radius:0; }
 .err.good{ color:#3b8a3e; }
 .set-modal .row .btn.small{ margin-top:6px; }
 
+/* ---------- 管理员数据看板（桌面优先） ---------- */
+body.admin-on{ overflow:hidden; }
+.admin-ov{ position:fixed; inset:0; z-index:60; overflow:auto; background:linear-gradient(180deg,#e7f3ea 0%,#f6f3ea 40%,#eef4e8 100%); color:#3b4033; }
+.admin-shell{ max-width:1320px; margin:0 auto; padding:28px 28px 64px; }
+.ad-head{ display:flex; justify-content:space-between; gap:24px; align-items:flex-start; margin-bottom:22px; }
+.ad-kicker{ margin:0 0 4px; font-size:13px; letter-spacing:.08em; color:#5d7a4e; text-transform:uppercase; }
+.ad-head h1{ margin:0; font-size:28px; letter-spacing:.02em; }
+.ad-sub{ margin:8px 0 0; max-width:640px; color:#6b6a58; font-size:13.5px; line-height:1.55; }
+.ad-head-actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.ad-today{ background:#fff; border-radius:999px; padding:6px 14px; font-size:13px; box-shadow:0 1px 0 rgba(80,90,50,.08); }
+.ad-kpis{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+.ad-kpi{ background:#fffdf8; border-radius:18px; padding:14px 14px 12px; box-shadow:0 8px 24px rgba(60,70,40,.06); min-height:108px; display:flex; flex-direction:column; gap:4px; }
+.ad-kpi small{ color:#6b6a58; font-size:12.5px; }
+.ad-kpi b{ font-size:28px; line-height:1.15; color:#2f3b28; }
+.ad-kpi em{ font-style:normal; font-size:11.5px; color:#8a8874; line-height:1.4; margin-top:auto; }
+.ad-card{ background:#fffdf8; border-radius:22px; padding:18px 20px 16px; box-shadow:0 8px 24px rgba(60,70,40,.06); margin-bottom:16px; }
+.ad-card h2{ margin:0 0 12px; font-size:17px; }
+.ad-hint{ margin:-6px 0 12px; font-size:13px; color:#6b6a58; }
+.ad-funnel{ display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:8px; align-items:stretch; }
+.ad-fstep{ background:#f3f6ee; border-radius:16px; padding:14px; }
+.ad-fnum{ font-size:26px; font-weight:700; }
+.ad-fbar{ height:8px; background:#e2e6d6; border-radius:99px; margin:8px 0; overflow:hidden; }
+.ad-fbar i{ display:block; height:100%; background:#7cb860; border-radius:99px; }
+.ad-fstep b{ display:block; margin-top:2px; }
+.ad-fstep small{ display:block; margin-top:4px; color:#6b6a58; line-height:1.45; }
+.ad-farrow{ display:flex; align-items:center; color:#7cb860; font-size:20px; padding-top:18px; }
+.ad-charts{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+.ad-chart{ display:flex; align-items:flex-end; gap:3px; height:140px; padding-top:8px; }
+.ad-barw{ flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; }
+.ad-bar{ width:100%; max-width:14px; background:#9dcc7c; border-radius:5px 5px 2px 2px; min-height:2px; }
+.ad-barw.on .ad-bar{ background:#5a9a3a; }
+.ad-barw i{ font-style:normal; font-size:9px; color:#8a8874; transform:scale(.95); }
+.ad-two{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.ad-dist{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.ad-dist li{ display:grid; grid-template-columns:88px 1fr 48px; gap:8px; align-items:center; font-size:13.5px; }
+.ad-dtrack{ height:10px; background:#e2e6d6; border-radius:99px; overflow:hidden; }
+.ad-dtrack i{ display:block; height:100%; background:#7cb860; border-radius:99px; }
+.ad-dist b{ text-align:right; }
+.ad-empty, .ad-loading, .ad-empty-td{ text-align:center; color:#6b6a58; padding:28px 12px; }
+.ad-tablewrap{ overflow-x:auto; }
+.ad-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+.ad-table th{ text-align:left; font-weight:600; color:#6b6a58; padding:8px 10px; border-bottom:1px solid #e6e1d2; }
+.ad-table td{ padding:10px; border-bottom:1px solid #f0ece0; vertical-align:middle; }
+.ad-table td.email{ font-variant-ligatures:none; word-break:break-all; }
+.ad-tag{ display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; }
+.tag-admin{ background:#e8f4d8; color:#3b6b22; }
+.tag-ok{ background:#eef3ea; color:#4a5a40; }
+.tag-wait{ background:#fff3d6; color:#8a5a12; }
+.ad-pager{ display:flex; gap:10px; align-items:center; justify-content:flex-end; margin-top:12px; font-size:13px; color:#6b6a58; }
+@media (max-width:1100px){
+  .ad-kpis{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .ad-charts, .ad-two, .ad-funnel{ grid-template-columns:1fr; }
+  .ad-farrow{ display:none; }
+}
+
 </style>
 </head>
 <body class="theme-cozy">
@@ -1654,7 +1709,7 @@ MF.signUp = async function(email, password){
   if(!validEmail(email)) throw new Error('邮箱格式不对');
   if(password.length<8) throw new Error('密码至少 8 位');
   let b; try { b = await api('/auth/v1/signup'+redirectQ(), {method:'POST', noAuth:true, body:JSON.stringify({email, password})}); } catch(e){ throw new Error(zh(e)); }
-  if(b && b.access_token){ storeSession(b); return 'ok'; }
+  if(b && b.access_token){ storeSession(b); MF.trackVisit('signup'); return 'ok'; }
   // 邮箱已注册时 Supabase 为防探测会返回一个没有身份信息的假用户
   if(b && b.identities && b.identities.length===0) throw new Error('这个邮箱已经注册过了，直接登录就好（忘了密码可点「忘记密码」）');
   return 'confirm'; // 需要去邮箱点确认链接
@@ -1664,6 +1719,7 @@ MF.signIn = async function(email, password){
   if(!email || !password) throw new Error('请填写邮箱和密码');
   let b; try { b = await api('/auth/v1/token?grant_type=password', {method:'POST', noAuth:true, body:JSON.stringify({email, password})}); } catch(e){ throw new Error(zh(e)); }
   storeSession(b);
+  MF.trackVisit('login');
 };
 MF.resendConfirm = async function(email){ try { await api('/auth/v1/resend'+redirectQ(), {method:'POST', noAuth:true, body:JSON.stringify({type:'signup', email})}); } catch(e){ throw new Error(zh(e)); } };
 MF.resetPassword = async function(email){ if(!validEmail(email)) throw new Error('邮箱格式不对'); try { await api('/auth/v1/recover'+redirectQ(), {method:'POST', noAuth:true, body:JSON.stringify({email})}); } catch(e){ throw new Error(zh(e)); } };
@@ -1801,6 +1857,35 @@ MF.syncFromCloud = async function(){
   } catch(e){ MF.cloudStatus = '暂时连不上云端，先用本机进度'; }
   return false;
 };
+
+MF.shouldTrack = () => !!(MF.cloudEnabled() && /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+MF.visitSessionId = function(){
+  let id = localStorage.getItem('mf_visit_sid');
+  if(!id){
+    id = (crypto.randomUUID && crypto.randomUUID()) || ('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16); }));
+    localStorage.setItem('mf_visit_sid', id);
+  }
+  return id;
+};
+MF.trackVisit = async function(kind){
+  if(!MF.shouldTrack()) return;
+  try {
+    const body = {session_id: MF.visitSessionId(), kind: kind||'page', path: (location.pathname||'/').slice(0,80)};
+    await api('/rest/v1/visits', {method:'POST', keepalive:true, headers:{'Prefer':'return=minimal'}, body:JSON.stringify(body)});
+  } catch(e){}
+};
+MF.rpc = async function(name, args){
+  return api('/rest/v1/rpc/'+name, {method:'POST', body:JSON.stringify(args||{})});
+};
+MF.checkAdmin = async function(){
+  MF.isAdmin = false;
+  if(!(MF.cloudEnabled() && MF.session && MF.mode()==='cloud')) return false;
+  try { MF.isAdmin = !!(await MF.rpc('admin_am_i')); } catch(e){ MF.isAdmin = false; }
+  return MF.isAdmin;
+};
+MF.adminOverview = () => MF.rpc('admin_overview');
+MF.adminListUsers = (limit, offset) => MF.rpc('admin_list_users', {p_limit:limit||20, p_offset:offset||0});
+
 })();
 
 </script>
@@ -3183,7 +3268,7 @@ function diaryModal(){
 /* ---------- 设置 ---------- */
 function settingsModal(){
   const s = MF.S, st = s.settings, cloud = MF.cloudEnabled(), mode = MF.mode();
-  const acct = mode==='cloud' && MF.session ? `已登录：<b>${esc(MF.session.user.email)}</b><br><span class="muted small">${esc(MF.cloudStatus||'进度会自动保存到云端，换电脑登录同一个账号就能接着玩')}</span><br><span class="muted small">这台设备：${esc(MF.deviceName||'')}</span><div class="row"><button class="btn small sy">立即同步</button><button class="btn small so">退出登录</button></div>`
+  const acct = mode==='cloud' && MF.session ? `已登录：<b>${esc(MF.session.user.email)}</b><br><span class="muted small">${esc(MF.cloudStatus||'进度会自动保存到云端，换电脑登录同一个账号就能接着玩')}</span><br><span class="muted small">这台设备：${esc(MF.deviceName||'')}</span><div class="row"><button class="btn small sy">立即同步</button>${MF.isAdmin?'<button class="btn small ad-open">打开数据看板</button>':''}<button class="btn small so">退出登录</button></div>`
     : `游客模式（进度只存在这台设备的浏览器里，清理浏览器或换电脑会丢）<br>${cloud?'<button class="btn small li">登录 / 注册账号，保存并同步进度</button><br><span class="muted small">注册后，现在的游客进度会自动带进账号。</span>':'<span class="muted small">云端账号暂未开通。</span>'}`;
   const dbg = (new URLSearchParams(location.search).has('debug') || localStorage.getItem('mf_debug')) ? `<div class="card dbg"><h3>🛠 测试模式</h3><p class="small">时间偏移：${(MF.timeOffset/3600e3).toFixed(1)} 小时</p><div class="row"><button class="btn small d1">+1 小时</button><button class="btn small d24">+1 天</button><button class="btn small dxp">+500 经验</button><button class="btn small dres">+资源</button><button class="btn small d0">时间归零</button><button class="btn small dreset">重置存档</button></div></div>` : '';
   const m = MF.modal(`<h3>⚙️ 设置</h3><div class="set-grid"><div class="set-col">
@@ -3207,6 +3292,7 @@ function settingsModal(){
   bind('.t-nudge', e => { st.nudge = e.target.checked; MF.save(); });
   bind('.t-soft', e => { st.soft = e.target.checked; MF.save(); MF.render(); });
   bind('.so', () => { if(confirm('退出登录？进度已保存在云端，下次登录即可恢复。')) MF.signOut(); });
+  bind('.ad-open', () => { m.close(); MF.showAdmin(); });
   bind('.sy', async () => { await MF.pushCloud(); const r = await MF.syncFromCloud(); if(r) MF.render(); m.close(); MF.toast(MF.cloudStatus||'已同步'); });
   bind('.li', () => { m.close(); MF.showLogin(true); });
   const shift = hrs => { MF.timeOffset += hrs*3600e3; localStorage.setItem('mf_time_offset', MF.timeOffset); if(MF.tick()) {} m.close(); MF.boot2(); };
@@ -3263,7 +3349,7 @@ MF.showLogin = function(fromSettings, opts){
       return;
     }
     if(r.migrated){ MF.clearGuest(); MF.toast('已把游客进度带到你的账号里'); }
-    MF.saveLocal(); el.remove(); await MF.pushCloud(); MF.boot2();
+    MF.saveLocal(); el.remove(); MF.pushCloud(); MF.boot2();
   };
   MF._loginAfter = after;
   el.querySelector('.lg').onclick = async () => { err('登录中…'); busy(true); try { MF.audioUnlock(); await MF.signIn(em.value.trim(), pw.value); await after(); } catch(e){ err('登录失败：'+e.message); } busy(false); };
@@ -3327,6 +3413,206 @@ MF.isModalOpen = () => modalOpen>0;
 
 </script>
 <script>
+/* 管理员数据看板：只有管理员账号登录后才能打开 */
+(function(){
+const MF = window.MF;
+
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtN(n){ const x = Number(n); return Number.isFinite(x) ? x.toLocaleString('zh-CN') : '0'; }
+function fmtDay(d){
+  if(!d) return '—';
+  const t = new Date(d);
+  if(isNaN(t)) return esc(String(d).slice(0,10));
+  return t.toLocaleString('zh-CN', {timeZone:'Asia/Shanghai', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'});
+}
+function fmtDate(d){
+  if(!d) return '—';
+  const t = new Date(String(d).length<=10 ? d+'T00:00:00+08:00' : d);
+  if(isNaN(t)) return esc(String(d));
+  return t.toLocaleDateString('zh-CN', {timeZone:'Asia/Shanghai', year:'numeric', month:'numeric', day:'numeric'});
+}
+
+function bars(items, key){
+  items = items || [];
+  if(!items.length) return `<div class="ad-empty">这 30 天还没有数据，看板会在有人使用后自动填上。</div>`;
+  const max = Math.max(1, ...items.map(x => Number(x[key])||0));
+  const today = items[items.length-1] && items[items.length-1].day;
+  return `<div class="ad-chart" role="img" aria-label="近30天趋势">${items.map(x => {
+    const v = Number(x[key])||0;
+    const on = x.day===today ? ' on' : '';
+    return `<div class="ad-barw${on}" title="${esc(x.day)}：${v}"><div class="ad-bar" style="height:${Math.max(v?8:2, (v/max)*100)}%"></div><i>${String(x.day).slice(8)}</i></div>`;
+  }).join('')}</div>`;
+}
+
+function dist(items, emptyText){
+  items = items || [];
+  const total = items.reduce((s,x)=>s+(Number(x.n)||0),0);
+  if(!total) return `<div class="ad-empty">${emptyText}</div>`;
+  const max = Math.max(1, ...items.map(x => Number(x.n)||0));
+  return `<ul class="ad-dist">${items.map(x => {
+    const n = Number(x.n)||0;
+    return `<li><span class="ad-dlab">${esc(x.bucket)}</span><span class="ad-dtrack"><i style="width:${(n/max)*100}%"></i></span><b>${fmtN(n)}</b></li>`;
+  }).join('')}</ul>`;
+}
+
+function kpi(label, value, hint){
+  return `<div class="ad-kpi"><small>${esc(label)}</small><b>${fmtN(value)}</b>${hint?`<em>${esc(hint)}</em>`:''}</div>`;
+}
+
+function funnel(f){
+  const steps = [
+    {k:'visits', name:'打开网页', n:f.visits, note: f.visits_since ? `从 ${fmtDate(f.visits_since)} 起统计独立访客（同一浏览器记一次）` : '独立访客从本次更新起才开始统计，更早的打开次数没有记录'},
+    {k:'signups', name:'注册账号', n:f.signups, note:'已注册的账号（含尚未点确认邮件的）'},
+    {k:'first_gaze', name:'第一次远眺', n:f.first_gaze, note:'至少完成过 1 次远眺的账号'},
+    {k:'first_game', name:'第一次小游戏', n:f.first_game, note:'至少完成过 1 次护眼小游戏的账号'}
+  ];
+  const max = Math.max(1, ...steps.map(s => Number(s.n)||0));
+  return `<div class="ad-funnel">${steps.map((s,i) => `
+    <div class="ad-fstep">
+      <div class="ad-fnum">${fmtN(s.n)}</div>
+      <div class="ad-fbar"><i style="width:${(Number(s.n)||0)/max*100}%"></i></div>
+      <b>${esc(s.name)}</b>
+      <small>${esc(s.note)}</small>
+    </div>${i<steps.length-1?'<div class="ad-farrow">→</div>':''}`).join('')}</div>`;
+}
+
+let userOffset = 0, userTotal = 0, lastOverview = null;
+
+function tableHtml(list){
+  const rows = (list && list.rows) || [];
+  userTotal = (list && list.total) || 0;
+  userOffset = (list && list.offset) || 0;
+  const lim = (list && list.limit) || 20;
+  const from = userTotal ? userOffset+1 : 0;
+  const to = Math.min(userOffset+rows.length, userTotal);
+  const body = rows.length ? rows.map(r => {
+    const st = r.is_admin ? '管理员' : (r.confirmed ? '已确认' : '未确认');
+    const lv = r.level==null ? '—' : ('Lv'+r.level);
+    const stClass = r.is_admin ? 'tag-admin' : (r.confirmed ? 'tag-ok' : 'tag-wait');
+    return `<tr>
+      <td class="email">${esc(r.email||'—')}</td>
+      <td>${fmtDay(r.created_at)}</td>
+      <td>${esc(lv)}</td>
+      <td>${r.streak==null?'—':fmtN(r.streak)+' 天'}</td>
+      <td>${r.last_active?fmtDay(r.last_active):'还没有活动'}</td>
+      <td><span class="ad-tag ${stClass}">${st}</span></td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="6" class="ad-empty-td">还没有注册用户。有人注册后会显示在这里。</td></tr>`;
+  return `<div class="ad-tablewrap">
+    <table class="ad-table">
+      <thead><tr><th>邮箱</th><th>注册时间</th><th>等级</th><th>连续打卡</th><th>最近活跃</th><th>状态</th></tr></thead>
+      <tbody>${body}</tbody>
+    </table>
+    <div class="ad-pager">
+      <span>第 ${from}–${to} 位，共 ${fmtN(userTotal)} 人</span>
+      <button class="btn small ad-prev" ${userOffset<=0?'disabled':''}>上一页</button>
+      <button class="btn small ad-next" ${userOffset+lim>=userTotal?'disabled':''}>下一页</button>
+    </div>
+  </div>`;
+}
+
+function renderPage(root, ov, list){
+  lastOverview = ov;
+  const k = ov.kpis || {};
+  const today = ov.today || '';
+  root.innerHTML = `
+  <div class="admin-shell">
+    <header class="ad-head">
+      <div>
+        <p class="ad-kicker">只给你看的后台</p>
+        <h1>🌾 明眸农场 · 数据看板</h1>
+        <p class="ad-sub">统计按北京时间（UTC+8）的自然日。今日活跃 = 当天有护眼记录、上传过存档、或登录过的账号。</p>
+      </div>
+      <div class="ad-head-actions">
+        <div class="ad-today">今天 ${esc(fmtDate(today))}</div>
+        <button class="btn small ad-ref">刷新</button>
+        <button class="btn small ad-back">返回游戏</button>
+      </div>
+    </header>
+    <section class="ad-kpis">
+      ${kpi('注册用户', k.users_total, k.users_confirmed!=null && k.users_confirmed!==k.users_total ? `其中 ${k.users_confirmed} 人已确认邮箱` : '含所有已注册账号')}
+      ${kpi('今日新增', k.users_new_today, '北京时间 0 点以后注册')}
+      ${kpi('本周新增', k.users_new_week, '本周一至今天')}
+      ${kpi('今日活跃', k.dau, '有护眼记录、存档或登录')}
+      ${kpi('今日远眺', k.gazes_today, '完成远眺的次数')}
+      ${kpi('今日练习', (Number(k.games_today)||0)+(Number(k.off_today)||0)+(Number(k.checkups_today)||0), `小游戏 ${fmtN(k.games_today)} · 离屏 ${fmtN(k.off_today)}`)}
+      ${kpi('平均连续打卡', k.streak_avg, k.streak_players ? `基于 ${fmtN(k.streak_players)} 份云端存档` : '还没有云端存档')}
+    </section>
+    <section class="ad-card">
+      <h2>转化漏斗</h2>
+      ${funnel(ov.funnel||{})}
+    </section>
+    <section class="ad-charts">
+      <div class="ad-card"><h2>近 30 天新增注册</h2>${bars(ov.trend,'users_new')}</div>
+      <div class="ad-card"><h2>近 30 天每日活跃</h2>${bars(ov.trend,'dau')}</div>
+      <div class="ad-card"><h2>近 30 天远眺次数</h2>${bars(ov.trend,'gazes')}</div>
+    </section>
+    <section class="ad-two">
+      <div class="ad-card"><h2>等级分布</h2>${dist(ov.levels, '还没有存档，等级会在玩家开始玩并同步后出现。')}</div>
+      <div class="ad-card"><h2>连续打卡分布</h2>${dist(ov.streaks, '还没有打卡记录。周末不玩不算断签。')}</div>
+    </section>
+    <section class="ad-card">
+      <h2>最近注册的用户</h2>
+      <p class="ad-hint">邮箱只在你登录看板后可见，普通玩家看不到这份名单。</p>
+      ${tableHtml(list)}
+    </section>
+  </div>`;
+  const back = () => { root.remove(); document.body.classList.remove('admin-on'); };
+  root.querySelector('.ad-back').onclick = back;
+  root.querySelector('.ad-ref').onclick = () => MF.showAdmin();
+  const prev = root.querySelector('.ad-prev'), next = root.querySelector('.ad-next');
+  if(prev) prev.onclick = () => loadUsers(root, Math.max(0, userOffset-20));
+  if(next) next.onclick = () => loadUsers(root, userOffset+20);
+}
+
+async function loadUsers(root, offset){
+  try {
+    const list = await MF.adminListUsers(20, offset);
+    const wrap = root.querySelector('.ad-tablewrap');
+    if(!wrap) return;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = tableHtml(list);
+    wrap.replaceWith(tmp.firstElementChild);
+    const prev = root.querySelector('.ad-prev'), next = root.querySelector('.ad-next');
+    if(prev) prev.onclick = () => loadUsers(root, Math.max(0, userOffset-20));
+    if(next) next.onclick = () => loadUsers(root, userOffset+20);
+  } catch(e){
+    MF.toast && MF.toast('名单刷新失败：'+(e.message||e));
+  }
+}
+
+MF.showAdmin = async function(){
+  document.querySelectorAll('.admin-ov').forEach(x => x.remove());
+  const el = document.createElement('div');
+  el.className = 'admin-ov';
+  el.innerHTML = `<div class="admin-shell"><p class="ad-loading">正在读取最新数据…</p></div>`;
+  document.body.appendChild(el);
+  document.body.classList.add('admin-on');
+  try {
+    const ok = await MF.checkAdmin();
+    if(!ok){ el.remove(); document.body.classList.remove('admin-on'); MF.toast && MF.toast('这个账号没有数据看板权限'); return false; }
+    const [ov, list] = await Promise.all([MF.adminOverview(), MF.adminListUsers(20, 0)]);
+    renderPage(el, ov, list);
+    return true;
+  } catch(e){
+    el.querySelector('.admin-shell').innerHTML = `<header class="ad-head"><h1>数据看板</h1><button class="btn small ad-back">返回游戏</button></header><p class="ad-empty">读取失败：${esc(e.message||e)}</p>`;
+    el.querySelector('.ad-back').onclick = () => { el.remove(); document.body.classList.remove('admin-on'); };
+    return false;
+  }
+};
+
+MF.openAdminIfAllowed = async function(){
+  if(!(MF.cloudEnabled() && MF.session && MF.mode()==='cloud')){
+    MF._openAdminAfterLogin = true;
+    if(!document.querySelector('.login')) MF.showLogin(false);
+    return false;
+  }
+  return MF.showAdmin();
+};
+})();
+
+</script>
+<script>
 /* 启动、每日结算、深链接 */
 (function(){
 const MF = window.MF, D = window.MF_DATA;
@@ -3349,6 +3635,8 @@ MF.boot2 = async function(){
   MF.refreshOrders(false);
   MF.checkAll();
   MF.save();
+  if(MF.mode()==='cloud') await MF.checkAdmin();
+  MF.trackVisit && MF.trackVisit('page');
   MF.render();
   if(!started){ started = true; startLoops(); }
   handleDeepLink() || maybeReport(newDay);
@@ -3362,6 +3650,7 @@ function maybeReport(){
 function handleDeepLink(){
   if(deepLinkDone) return false; deepLinkDone = true;
   const go = params.get('go'); if(!go) return false;
+  if(go==='admin'){ MF.openAdminIfAllowed(); return true; }
   history.replaceState(null, '', location.pathname + (params.has('debug')?'?debug=1':''));
   if(go==='gaze'){ MF.startCountdown('gaze'); return true; }
   if(go==='practice'){ MF.tab='practice'; MF.render(); return true; }
@@ -3396,7 +3685,11 @@ window.addEventListener('DOMContentLoaded', async () => {
     MF.showLogin(false, {justConfirmed:true}); return;
   }
   const mode = MF.mode();
-  if(!mode && params.get('go')){ MF.setMode('guest'); }
+  if(params.get('go')==='admin'){
+    MF._openAdminAfterLogin = true;
+    if(!(mode==='cloud' && MF.session && MF.cloudEnabled())){ MF.showLogin(false); return; }
+  }
+  if(!mode && params.get('go') && params.get('go')!=='admin'){ MF.setMode('guest'); }
   if(!MF.mode()) MF.showLogin(false);
   else if(MF.mode()==='cloud' && !(MF.session && MF.cloudEnabled())){ localStorage.removeItem('mf_mode'); MF.showLogin(false); }
   else MF.boot2();
