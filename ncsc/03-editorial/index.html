@@ -188,6 +188,40 @@ footer.site-footer{border-top:1.5px solid var(--ink);padding:20px 0;margin:auto 
   .contact-photo img,.record-card > img,.detail-photo{height:auto;min-height:0}
 }
 .contact-panel{background:var(--paper)}
+
+/* collection index + viewer */
+.collection-index-list{max-width:760px;margin-top:18px}
+.collection-index-list a,.athlete-index a,.photo-index a{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.14));font-size:16px}
+.collection-index-list .num,.athlete-index .num,.photo-index .num{font-family:'Noto Serif',Georgia,serif;font-size:12px;letter-spacing:.16em;opacity:.45;min-width:2.2em}
+.collection-index-list .meta,.athlete-index .meta,.photo-index .meta{display:flex;flex-direction:column;gap:4px;flex:1}
+.collection-index-list .zh,.athlete-index .zh,.photo-index .zh{font-size:16px;letter-spacing:.04em}
+.collection-index-list .en,.athlete-index .en,.photo-index .en{font-family:'Noto Serif',Georgia,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.45}
+.collection-index-list .count,.athlete-index .count,.photo-index .count{font-family:'Noto Serif',Georgia,serif;font-size:12px;letter-spacing:.1em;opacity:.45;white-space:nowrap}
+.collection-index-list .arrow,.athlete-index .arrow,.photo-index .arrow{opacity:.35}
+.collection-lede{font-size:15px;line-height:1.9;max-width:640px;opacity:.82;margin:8px 0 6px}
+.collection-layout{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start;margin-top:28px}
+.collection-side{position:sticky;top:24px}
+.collection-side .back{display:inline-block;font-size:13px;margin-bottom:18px;border-bottom:1px solid currentColor;opacity:.7}
+.photo-index a{padding:14px 0;font-size:14px}
+.collection-stage{min-height:420px}
+.collection-stage .shot{display:none}
+.collection-stage .shot:first-child{display:block}
+.collection-stage .shot:target{display:block}
+.collection-stage:has(.shot:target) .shot:first-child:not(:target){display:none}
+.collection-stage .shot figure{margin:0}
+.collection-stage .shot img{width:100%;max-height:720px;object-fit:contain;background:rgba(0,0,0,.04)}
+.collection-stage figcaption{display:flex;flex-direction:column;gap:4px;padding:14px 0 0;font-size:14px}
+.collection-stage figcaption .en{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.5}
+.compact-index{max-width:720px;margin-top:8px}
+.compact-index a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.12));font-size:14px}
+.compact-index .num{font-family:'Noto Serif',Georgia,serif;font-size:11px;letter-spacing:.14em;opacity:.4;margin-right:10px}
+.about-photos.single{grid-template-columns:160px 1fr;max-width:560px}
+.athlete-index{max-width:720px;margin-top:10px}
+.other-athletes{max-width:720px;margin-top:8px}
+@media(max-width:960px){
+  .collection-layout{grid-template-columns:1fr !important}
+  .collection-side{position:static}
+}
 </style>
 </head>
 <body>
@@ -213,22 +247,17 @@ footer.site-footer{border-top:1.5px solid var(--ink);padding:20px 0;margin:auto 
       <a href="contact.html"><span><span class="num">10</span>联系</span><span>→</span></a>
     </div>
   </div>
-  <div class="photo-stack">
+    <div class="photo-stack">
     <figure class="photo-main"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/img7162.webp" alt="World Games" loading="lazy">
       <figcaption><span>2025 成都世界运动会 · FICS 保障团队</span><span class="en">THE WORLD GAMES 2025 CHENGDU</span></figcaption>
-    </figure>
-    <figure class="photo-main"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/welcome.webp" alt="Welcome" loading="lazy">
-      <figcaption><span>运动员村 WELCOME</span><span class="en">TWG Village</span></figcaption>
     </figure>
   </div>
 </div>
 <section class="mag-section">
-  <h2>Field Portfolio</h2>
-  <div class="mag-grid">
-    <figure><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/wg-backdrop.webp" alt="2025年第12届世界运动会" loading="lazy"><figcaption><span>2025年第12届世界运动会</span><span class="en">THE WORLD GAMES 2025 CHENGDU</span></figcaption></figure>
-    <figure><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/rings-group.webp" alt="运动员村 · 五环合影" loading="lazy"><figcaption><span>运动员村 · 五环合影</span><span class="en">Olympic Rings</span></figcaption></figure>
-    <figure><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/img4859.webp" alt="FICS · 夜间合影" loading="lazy"><figcaption><span>FICS · 夜间合影</span><span class="en">FICS · THE WORLD GAMES 2025 CHENGDU</span></figcaption></figure>
-  </div>
+  <h2>影像集合</h2>
+  <p style="opacity:.75;margin-bottom:8px">现场影像按集合整理。通过索引进入各集合。</p>
+  <div class="compact-index"><a href="collection-world-games.html"><span><span class="num">01</span>世界运动会现场</span><span>5 幅 →</span></a><a href="collection-village.html"><span><span class="num">02</span>运动员村与五环</span><span>3 幅 →</span></a><a href="collection-fics.html"><span><span class="num">03</span>FICS 合影</span><span>4 幅 →</span></a><a href="collection-indoor.html"><span><span class="num">04</span>室内工作场景</span><span>6 幅 →</span></a><a href="collection-other.html"><span><span class="num">05</span>其他合影</span><span>3 幅 →</span></a><a href="athletes.html"><span><span class="num">06</span>运动员</span><span>6 幅 →</span></a></div>
+  <p style="margin-top:12px;font-size:13px"><a href="gallery.html">影像集合索引 →</a></p>
 </section>
 <section class="mag-section">
   <h2>Events & People</h2>
@@ -239,9 +268,6 @@ footer.site-footer{border-top:1.5px solid var(--ink);padding:20px 0;margin:auto 
       <p class="en-p">同时还参与保障了2025年大湾区全国运动会的保障。</p>
       <a href="events.html">赛事总览 →</a>
     </div>
-    <figure class="photo-frame" style="margin:0"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/img4713.webp" alt="FICS" loading="lazy">
-      <figcaption><span>FICS · 世界运动会现场</span><span class="en">FICS · THE WORLD GAMES 2025 CHENGDU</span></figcaption>
-    </figure>
   </div>
   <div class="feature-row">
     <figure class="photo-frame" style="margin:0"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/logo-circle.webp" alt="纹章" loading="lazy">
