@@ -216,10 +216,52 @@ footer.site-footer{border-top:1px solid var(--line);padding:22px 56px;display:fl
   .collection-layout{grid-template-columns:1fr !important}
   .collection-side{position:static}
 }
+
+/* horizontal snap rails */
+.snap-rail{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-padding-left:4px;padding:8px 4px 18px;margin:10px -4px 0;scrollbar-width:none}
+.snap-rail::-webkit-scrollbar{display:none}
+.rail-card{flex:0 0 min(78%,860px);scroll-snap-align:start;display:block;color:inherit;border:0;background:transparent}
+.rail-card .rail-photo{background:rgba(0,0,0,.04);overflow:hidden}
+.rail-card .rail-photo img{width:100%;height:min(62vh,620px);object-fit:cover;display:block}
+.rail-card .rail-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:14px 2px 0}
+.rail-card .num{font-family:'Noto Serif',Georgia,serif;font-size:12px;letter-spacing:.18em;opacity:.42}
+.rail-card .zh{font-size:18px;letter-spacing:.06em}
+.rail-card .en{font-family:'Noto Serif',Georgia,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.45}
+.rail-card .count{margin-left:auto;font-size:12px;letter-spacing:.08em;opacity:.45}
+.rail-card.compact{flex:0 0 min(52%,420px);border-top:1px solid var(--line,rgba(0,0,0,.14));padding-top:16px}
+.rail-card.compact .rail-meta{padding-top:0}
+.content-rail .rail-card{flex:0 0 min(70%,720px)}
+.content-rail .rail-card .rail-photo img{height:min(42vh,420px)}
+.athlete-rail .rail-card{flex:0 0 min(56%,520px)}
+.athlete-rail .rail-card .rail-photo img{height:min(58vh,560px);object-position:center 20%}
+.photo-rail{gap:28px}
+.photo-rail .snap-shot{flex:0 0 min(82%,920px);scroll-snap-align:start;margin:0}
+.photo-rail .snap-shot img{width:100%;height:min(68vh,700px);object-fit:contain;background:rgba(0,0,0,.03);display:block}
+.photo-rail .snap-shot figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;padding:14px 2px 0;font-size:14px}
+.photo-rail .snap-shot figcaption .num{font-family:'Noto Serif',Georgia,serif;font-size:12px;letter-spacing:.14em;opacity:.45}
+.photo-rail .snap-shot figcaption .en{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.5;width:100%}
+.rail-dots,.rail-nums{display:flex;flex-wrap:wrap;gap:10px 18px;padding:4px 2px 0;max-width:100%}
+.rail-dots a,.rail-nums a{font-size:12px;letter-spacing:.08em;opacity:.45;border-bottom:1px solid transparent;padding-bottom:2px}
+.rail-dots a:hover,.rail-nums a:hover,.rail-dots a:focus,.rail-nums a:focus{opacity:.9;border-bottom-color:currentColor}
+.rail-nums a{font-family:'Noto Serif',Georgia,serif;letter-spacing:.14em}
+.rail-progress{height:1px;background:var(--line,rgba(0,0,0,.14));margin:16px 0 0;position:relative}
+.rail-progress:after{content:'';position:absolute;left:0;top:0;height:1px;width:28%;background:currentColor;opacity:.35}
+.quiet-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:8px;font-size:14px}
+.quiet-links a{opacity:.75;border-bottom:1px solid transparent}
+.quiet-links a:hover{opacity:1;border-bottom-color:currentColor}
+.pager.quiet a{border-bottom:1px solid transparent}
+.pager.quiet a:hover{border-bottom-color:currentColor}
+.directory.quiet-dir a{display:block;padding:12px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.12));font-size:15px}
+.directory.quiet-dir a span{display:none}
+.compact-rail{gap:18px}
+@media(max-width:960px){
+  .rail-card,.content-rail .rail-card,.athlete-rail .rail-card,.photo-rail .snap-shot{flex-basis:min(88%,100%)}
+  .rail-card .rail-photo img,.athlete-rail .rail-card .rail-photo img,.photo-rail .snap-shot img{height:min(52vh,480px)}
+}
 </style>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="index.html"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/logo-circle.webp" alt=""><div><div class="zh">脊骨神经运动医学委员会-中国区分会</div><div class="en-sub">NCSC-CHINA · Official Member of FICS</div></div></a><nav class="main-nav"><a href="index.html">首页<span class="en">Home</span></a><a href="about.html">关于委员会<span class="en">About</span></a><a href="events.html" class="active">赛事保障<span class="en">Events</span></a><a href="gallery.html">现场影像<span class="en">Gallery</span></a><a href="chair.html">主席<span class="en">Chair</span></a><a href="members.html">会员<span class="en">Members</span></a><a href="contact.html">联系<span class="en">Contact</span></a></nav></header>
-<div class="page-pad"><h1>运动员</h1><div class="sub">Athletes</div><div class="subnav"><a href="events.html">赛事总览</a><a href="world-games.html">成都世界运动会</a><a href="national-games.html">大湾区全国运动会</a><a href="athletes.html" class="active">运动员</a></div><p class="collection-lede">运动员影像按姓名索引整理。点击进入各位运动员详情。</p><div class="athlete-index"><a href="athlete-canoe.html"><span><span class="num">01</span><span class="meta"><span class="zh">皮划艇 Hao Liu / Bowen Ji</span><span class="en">Canoe · Canoe · Hao Liu / Bowen Ji</span></span></span><span class="arrow">→</span></a><a href="athlete-zou.html"><span><span class="num">02</span><span class="meta"><span class="zh">体操 Jingyuan Zou · 1金2银</span><span class="en">Gymnastics · Gymnastics · Jingyuan Zou · 1 gold 2 silver</span></span></span><span class="arrow">→</span></a><a href="athlete-yang-liu.html"><span><span class="num">03</span><span class="meta"><span class="zh">体操 Yang Liu · 1金1银</span><span class="en">Gymnastics · Gymnastics · Yang Liu · 1 gold 1 silver</span></span></span><span class="arrow">→</span></a><a href="athlete-qin.html"><span><span class="num">04</span><span class="meta"><span class="zh">游泳 Haiyang Qin · 1金1银</span><span class="en">Swimming · Swimming · Haiyang Qin · 1 gold 1 silver</span></span></span><span class="arrow">→</span></a><a href="athlete-sun.html"><span><span class="num">05</span><span class="meta"><span class="zh">游泳 Jiajun Sun · 1金</span><span class="en">Swimming · Swimming · Jiajun Sun · 1 gold</span></span></span><span class="arrow">→</span></a><a href="athlete-zhang.html"><span><span class="num">06</span><span class="meta"><span class="zh">游泳 Yufei Zhang</span><span class="en">Swimming · Swimming · Yufei Zhang</span></span></span><span class="arrow">→</span></a></div><p style="margin-top:22px;font-size:13px"><a href="gallery.html">← 影像集合索引</a></p></div>
+<div class="page-pad"><h1>运动员</h1><div class="sub">Athletes</div><div class="subnav"><a href="events.html">赛事总览</a><a href="world-games.html">成都世界运动会</a><a href="national-games.html">大湾区全国运动会</a><a href="athletes.html" class="active">运动员</a></div><p class="collection-lede">左右滑动浏览运动员影像，点击进入详情。</p><div class="snap-rail athlete-rail" tabindex="0"><a class="rail-card athlete-slide" href="athlete-canoe.html" id="a1"><div class="rail-photo"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/canoer.webp" alt="皮划艇 Hao Liu / Bowen Ji" loading="lazy" style="object-position:50% 18%"></div><div class="rail-meta"><span class="num">01</span><span class="zh">皮划艇 Hao Liu / Bowen Ji</span><span class="en">Canoe · Canoe · Hao Liu / Bowen Ji</span></div></a><a class="rail-card athlete-slide" href="athlete-zou.html" id="a2"><div class="rail-photo"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/gymnast-zou.webp" alt="体操 Jingyuan Zou · 1金2银" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">02</span><span class="zh">体操 Jingyuan Zou · 1金2银</span><span class="en">Gymnastics · Gymnastics · Jingyuan Zou · 1 gold 2 silver</span></div></a><a class="rail-card athlete-slide" href="athlete-yang-liu.html" id="a3"><div class="rail-photo"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/gymnast-liu.webp" alt="体操 Yang Liu · 1金1银" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">03</span><span class="zh">体操 Yang Liu · 1金1银</span><span class="en">Gymnastics · Gymnastics · Yang Liu · 1 gold 1 silver</span></div></a><a class="rail-card athlete-slide" href="athlete-qin.html" id="a4"><div class="rail-photo"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/swimmer-qin.webp" alt="游泳 Haiyang Qin · 1金1银" loading="lazy" style="object-position:50% 18%"></div><div class="rail-meta"><span class="num">04</span><span class="zh">游泳 Haiyang Qin · 1金1银</span><span class="en">Swimming · Swimming · Haiyang Qin · 1 gold 1 silver</span></div></a><a class="rail-card athlete-slide" href="athlete-sun.html" id="a5"><div class="rail-photo"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/swimmer-sun.webp" alt="游泳 Jiajun Sun · 1金" loading="lazy" style="object-position:50% 58%"></div><div class="rail-meta"><span class="num">05</span><span class="zh">游泳 Jiajun Sun · 1金</span><span class="en">Swimming · Swimming · Jiajun Sun · 1 gold</span></div></a><a class="rail-card athlete-slide" href="athlete-zhang.html" id="a6"><div class="rail-photo"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/swimmer-zhang.webp" alt="游泳 Yufei Zhang" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">06</span><span class="zh">游泳 Yufei Zhang</span><span class="en">Swimming · Swimming · Yufei Zhang</span></div></a></div><div class="rail-dots"><a class="rail-dot" href="#a1">皮划艇 Hao Liu / </a><a class="rail-dot" href="#a2">体操 Jingyuan Zo</a><a class="rail-dot" href="#a3">体操 Yang Liu</a><a class="rail-dot" href="#a4">游泳 Haiyang Qin</a><a class="rail-dot" href="#a5">游泳 Jiajun Sun</a><a class="rail-dot" href="#a6">游泳 Yufei Zhang</a></div><div class="rail-progress" aria-hidden="true"></div><p style="margin-top:22px;font-size:13px"><a href="gallery.html">返回现场影像</a></p></div>
 <footer class="site-footer"><span>NCSC-CHINA · Official Member of FICS</span><span><a href="mailto:fresh200@163.com">fresh200@163.com</a></span><span>National Council of Sports Chiropractic-China</span></footer>
 </body></html>
