@@ -182,10 +182,44 @@ footer.site-footer{border-top:1px solid var(--line);padding:22px 56px;display:fl
   .chair-hero,.contact-split,.record-pair,.detail-layout,.directory,.bio-cards,.title-grid,.photo-band,.photo-band.four,.mini-athletes{grid-template-columns:1fr !important}
   .contact-photo img,.record-card > img,.detail-photo{height:auto;min-height:0}
 }
+
+/* collection index + viewer */
+.collection-index-list{max-width:760px;margin-top:18px}
+.collection-index-list a,.athlete-index a,.photo-index a{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.14));font-size:16px}
+.collection-index-list .num,.athlete-index .num,.photo-index .num{font-family:'Noto Serif',Georgia,serif;font-size:12px;letter-spacing:.16em;opacity:.45;min-width:2.2em}
+.collection-index-list .meta,.athlete-index .meta,.photo-index .meta{display:flex;flex-direction:column;gap:4px;flex:1}
+.collection-index-list .zh,.athlete-index .zh,.photo-index .zh{font-size:16px;letter-spacing:.04em}
+.collection-index-list .en,.athlete-index .en,.photo-index .en{font-family:'Noto Serif',Georgia,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.45}
+.collection-index-list .count,.athlete-index .count,.photo-index .count{font-family:'Noto Serif',Georgia,serif;font-size:12px;letter-spacing:.1em;opacity:.45;white-space:nowrap}
+.collection-index-list .arrow,.athlete-index .arrow,.photo-index .arrow{opacity:.35}
+.collection-lede{font-size:15px;line-height:1.9;max-width:640px;opacity:.82;margin:8px 0 6px}
+.collection-layout{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start;margin-top:28px}
+.collection-side{position:sticky;top:24px}
+.collection-side .back{display:inline-block;font-size:13px;margin-bottom:18px;border-bottom:1px solid currentColor;opacity:.7}
+.photo-index a{padding:14px 0;font-size:14px}
+.collection-stage{min-height:420px}
+.collection-stage .shot{display:none}
+.collection-stage .shot:first-child{display:block}
+.collection-stage .shot:target{display:block}
+.collection-stage:has(.shot:target) .shot:first-child:not(:target){display:none}
+.collection-stage .shot figure{margin:0}
+.collection-stage .shot img{width:100%;max-height:720px;object-fit:contain;background:rgba(0,0,0,.04)}
+.collection-stage figcaption{display:flex;flex-direction:column;gap:4px;padding:14px 0 0;font-size:14px}
+.collection-stage figcaption .en{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.5}
+.compact-index{max-width:720px;margin-top:8px}
+.compact-index a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.12));font-size:14px}
+.compact-index .num{font-family:'Noto Serif',Georgia,serif;font-size:11px;letter-spacing:.14em;opacity:.4;margin-right:10px}
+.about-photos.single{grid-template-columns:160px 1fr;max-width:560px}
+.athlete-index{max-width:720px;margin-top:10px}
+.other-athletes{max-width:720px;margin-top:8px}
+@media(max-width:960px){
+  .collection-layout{grid-template-columns:1fr !important}
+  .collection-side{position:static}
+}
 </style>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="index.html"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/logo-circle.webp" alt=""><div><div class="zh">脊骨神经运动医学委员会-中国区分会</div><div class="en-sub">NCSC-CHINA · Official Member of FICS</div></div></a><nav class="main-nav"><a href="index.html">首页<span class="en">Home</span></a><a href="about.html">关于委员会<span class="en">About</span></a><a href="events.html">赛事保障<span class="en">Events</span></a><a href="gallery.html">现场影像<span class="en">Gallery</span></a><a href="chair.html">主席<span class="en">Chair</span></a><a href="members.html" class="active">会员<span class="en">Members</span></a><a href="contact.html">联系<span class="en">Contact</span></a></nav></header>
-<div class="page-pad"><h1>会员</h1><div class="sub">Members</div><div class="section-label">会员档案</div><table class="dossier"><thead><tr><th>会员编号</th><th>姓名</th><th>性别</th><th>工作城市</th><th>国籍</th></tr></thead><tbody><tr><td>CN00001</td><td>李鹏 <a href="chair.html">主席介绍</a></td><td>男</td><td>上海</td><td>中国</td></tr><tr><td>CN00002</td><td>侯越</td><td>女</td><td>成都</td><td>中国</td></tr><tr><td>CN00003</td><td>Sangbo Hwang</td><td>男</td><td>上海</td><td>韩国</td></tr></tbody></table><div class="chair-hero member-chair"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/logo-circle.webp" alt="" class="crest"><div><div class="section-label">CN00001 · Chair</div><h2>李鹏 博士 / Dr. Peng Li</h2><ul class="title-grid"><li>美国生命大学脊骨神经医学博士</li><li>美国生命大学国际部教授</li><li>中国奥组委特聘运动表现顾问</li><li>国际脊骨神经运动医学联合会中国区主席</li><li>中国香港运动脊医委员会秘书长</li><li>国家体育总局运动医学研究所特聘讲师</li><li>北京体育大学外聘教授</li><li>上海交通大学硕士研究生行业导师</li><li>西南大学运动康复研究所特聘专家</li></ul><p style="margin-top:16px;font-size:13px"><a href="chair.html">主席介绍 →</a></p></div></div><div class="band-head"><div class="section-label">Field Gallery</div><h2>现场影像</h2></div><div class="photo-band"><figure><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/wg-medical.webp" alt="世界运动会现场 · MEDICAL SERVICES" loading="lazy"><figcaption><span>世界运动会现场 · MEDICAL SERVICES</span><span class="en">THE WORLD GAMES 2025 CHENGDU</span></figcaption></figure><figure><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/img4882.webp" alt="FOP 区 · FICS 运动脊椎理疗室" loading="lazy"><figcaption><span>FOP 区 · FICS 运动脊椎理疗室</span><span class="en">FICS Sports Chiropractic</span></figcaption></figure><figure><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/mascot-group.webp" alt="现场影像" loading="lazy"><figcaption><span>现场影像</span><span class="en">On-site photo</span></figcaption></figure></div></div>
+<div class="page-pad"><h1>会员</h1><div class="sub">Members</div><div class="section-label">会员档案</div><table class="dossier"><thead><tr><th>会员编号</th><th>姓名</th><th>性别</th><th>工作城市</th><th>国籍</th></tr></thead><tbody><tr><td>CN00001</td><td>李鹏 <a href="chair.html">主席介绍</a></td><td>男</td><td>上海</td><td>中国</td></tr><tr><td>CN00002</td><td>侯越</td><td>女</td><td>成都</td><td>中国</td></tr><tr><td>CN00003</td><td>Sangbo Hwang</td><td>男</td><td>上海</td><td>韩国</td></tr></tbody></table><div class="chair-hero member-chair"><img src="https://raw.githubusercontent.com/haoyun-zl/ncsc-china-previews/gh-pages/assets/logo-circle.webp" alt="" class="crest"><div><div class="section-label">CN00001 · Chair</div><h2>李鹏 博士 / Dr. Peng Li</h2><ul class="title-grid"><li>美国生命大学脊骨神经医学博士</li><li>美国生命大学国际部教授</li><li>中国奥组委特聘运动表现顾问</li><li>国际脊骨神经运动医学联合会中国区主席</li><li>中国香港运动脊医委员会秘书长</li><li>国家体育总局运动医学研究所特聘讲师</li><li>北京体育大学外聘教授</li><li>上海交通大学硕士研究生行业导师</li><li>西南大学运动康复研究所特聘专家</li></ul><p style="margin-top:16px;font-size:13px"><a href="chair.html">主席介绍 →</a></p></div></div><div class="band-head"><div class="section-label">Field Collections</div><h2>影像集合</h2></div><p class="collection-lede">现场影像按集合整理，通过索引进入各集合。</p><div class="compact-index"><a href="collection-world-games.html"><span><span class="num">01</span>世界运动会现场</span><span>World Games Chengdu · 5 幅 →</span></a><a href="collection-indoor.html"><span><span class="num">04</span>室内工作场景</span><span>Indoor Scenes · 6 幅 →</span></a><a href="collection-other.html"><span><span class="num">05</span>其他合影</span><span>Other Group Photos · 3 幅 →</span></a></div></div>
 <footer class="site-footer"><span>NCSC-CHINA · Official Member of FICS</span><span><a href="mailto:fresh200@163.com">fresh200@163.com</a></span><span>National Council of Sports Chiropractic-China</span></footer>
 </body></html>
