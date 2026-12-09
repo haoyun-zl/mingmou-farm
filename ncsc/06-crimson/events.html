@@ -225,7 +225,7 @@ footer.site-footer a{color:var(--cream)}
 /* horizontal snap rails */
 .snap-rail{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-padding-left:4px;padding:8px 4px 18px;margin:10px -4px 0;scrollbar-width:none}
 .snap-rail::-webkit-scrollbar{display:none}
-.rail-card{flex:0 0 min(78%,860px);scroll-snap-align:start;display:block;color:inherit;border:0;background:transparent}
+.rail-card{flex:0 0 min(92%,980px);scroll-snap-align:start;display:block;color:inherit;border:0;background:transparent}
 .rail-card .rail-photo{background:rgba(0,0,0,.04);overflow:hidden}
 .rail-card .rail-photo img{width:100%;height:min(62vh,620px);object-fit:cover;display:block}
 .rail-card .rail-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:14px 2px 0}
@@ -235,12 +235,12 @@ footer.site-footer a{color:var(--cream)}
 .rail-card .count{margin-left:auto;font-size:12px;letter-spacing:.08em;opacity:.45}
 .rail-card.compact{flex:0 0 min(52%,420px);border-top:1px solid var(--line,rgba(0,0,0,.14));padding-top:16px}
 .rail-card.compact .rail-meta{padding-top:0}
-.content-rail .rail-card{flex:0 0 min(70%,720px)}
+.content-rail .rail-card{flex:0 0 min(90%,920px)}
 .content-rail .rail-card .rail-photo img{height:min(42vh,420px)}
-.athlete-rail .rail-card{flex:0 0 min(56%,520px)}
+.athlete-rail .rail-card{flex:0 0 min(88%,860px)}
 .athlete-rail .rail-card .rail-photo img{height:min(58vh,560px);object-position:center 20%}
 .photo-rail{gap:28px}
-.photo-rail .snap-shot{flex:0 0 min(82%,920px);scroll-snap-align:start;margin:0}
+.photo-rail .snap-shot{flex:0 0 min(92%,980px);scroll-snap-align:start;margin:0}
 .photo-rail .snap-shot img{width:100%;height:min(68vh,700px);object-fit:contain;background:rgba(0,0,0,.03);display:block}
 .photo-rail .snap-shot figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;padding:14px 2px 0;font-size:14px}
 .photo-rail .snap-shot figcaption .num{font-family:'Noto Serif',Georgia,serif;font-size:12px;letter-spacing:.14em;opacity:.45}
@@ -263,10 +263,129 @@ footer.site-footer a{color:var(--cream)}
   .rail-card,.content-rail .rail-card,.athlete-rail .rail-card,.photo-rail .snap-shot{flex-basis:min(88%,100%)}
   .rail-card .rail-photo img,.athlete-rail .rail-card .rail-photo img,.photo-rail .snap-shot img{height:min(52vh,480px)}
 }
+
+
+/* === home-v3 type scale + visible indexes === */
+body{font-size:17px;line-height:1.75}
+nav.main-nav a{font-size:15px;opacity:.9;letter-spacing:.05em}
+nav.main-nav a .en{font-size:11px;opacity:.65;letter-spacing:.14em}
+.brand .zh{font-size:16px}
+.brand .en-sub{font-size:11px;opacity:.65}
+.eyebrow,.kicker,.section-label,.page-pad .sub,.badge,.meta-k,.fact .k,.table-block .k{font-size:13px !important;opacity:.7 !important;letter-spacing:.18em}
+.hero h1,.spread .hero-title,.stage h1,.intro h1,.copy h1{font-size:clamp(36px,4.6vw,52px) !important;line-height:1.28;letter-spacing:.06em}
+.h1-en,.subhead{font-size:16px !important;opacity:.78 !important}
+.mission,.lede,.page-pad p,.lead-block p,.section p,.mag-section p,.plate-section p,.band p{font-size:17px !important;line-height:1.85 !important}
+.mission-en,.lede-en,.page-pad .en-p,.en-p{font-size:14.5px !important;opacity:.72 !important;line-height:1.75 !important}
+.section h2,.band-head h2,.mag-section h2,.plate-section h2,.page-pad h1{font-size:clamp(28px,3vw,34px) !important;letter-spacing:.08em;margin-bottom:18px}
+.fact .v,.card p,.member-card .meta,.pillar p,.event-card .body p{font-size:15.5px !important;opacity:.88 !important}
+.card h3,.pillar h3,.event-card .body h3,.home-person{font-size:20px !important}
+.cap-overlay,.photo-frame figcaption,.gallery-grid figcaption,.photo-rail .snap-shot figcaption{font-size:14px !important;opacity:.88 !important}
+.cap-overlay .en,.photo-frame figcaption .en,.gallery-grid figcaption .en{font-size:12.5px !important;opacity:.75 !important}
+.collection-lede{font-size:17px !important;opacity:.9 !important;max-width:720px}
+.title-grid li,.title-list li{font-size:16px !important;line-height:1.55}
+.table-block .row,.home-facts .row{font-size:16px !important}
+.home-dossier{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.home-dossier th,.home-dossier td{padding:12px 10px;border-bottom:1px solid var(--line,rgba(0,0,0,.12));text-align:left}
+.home-dossier th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
+.home-links{margin-top:18px;font-size:15px}
+.home-links a{border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.9}
+.home-quote{margin:8px 0 22px}
+.home-chair{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start}
+.home-chair .crest{width:120px;height:120px;object-fit:contain}
+.chair-role{font-size:16px;opacity:.85;margin:6px 0 14px}
+.meta-row span,.meta-bar span{font-size:14px !important;opacity:.85 !important}
+
+/* rails: one primary card, narrow peek */
+.snap-rail{gap:18px}
+.rail-card{flex:0 0 min(92%,980px) !important}
+.content-rail .rail-card{flex:0 0 min(90%,920px) !important}
+.athlete-rail .rail-card{flex:0 0 min(88%,860px) !important}
+.photo-rail .snap-shot{flex:0 0 min(92%,980px) !important}
+.rail-card .rail-photo img{height:min(58vh,560px)}
+.rail-card .zh{font-size:20px !important}
+.rail-card .en{font-size:13px !important;opacity:.7 !important}
+.rail-card .num,.rail-card .count{font-size:13px !important;opacity:.7 !important}
+
+/* index buttons: obvious, padded, selected */
+.rail-dots,.rail-nums{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0 4px;max-width:100%}
+.rail-dots a,.rail-nums a,.rail-btn{
+  font-size:15px !important;
+  letter-spacing:.04em;
+  opacity:1 !important;
+  border:1px solid var(--line,rgba(0,0,0,.22));
+  padding:10px 16px !important;
+  border-radius:999px;
+  background:rgba(255,255,255,.04);
+  line-height:1.2;
+  text-decoration:none !important;
+}
+.rail-dots a:hover,.rail-nums a:hover,.rail-btn:hover,
+.rail-dots a:focus,.rail-nums a:focus,.rail-btn:focus{
+  opacity:1 !important;
+  border-color:currentColor;
+  background:rgba(0,0,0,.06);
+}
+.rail-dots a:target,.rail-nums a:target,.rail-dots a.is-active,.rail-nums a.is-active,
+.rail-dots a[aria-current="true"],.rail-nums a[aria-current="true"]{
+  background:currentColor;
+  color:var(--bg,#fff);
+  border-color:transparent;
+}
+.rail-nums a{font-family:'Noto Serif',Georgia,serif;letter-spacing:.1em;min-width:3.2em;text-align:center}
+
+@media(max-width:960px){
+  .rail-card,.content-rail .rail-card,.athlete-rail .rail-card,.photo-rail .snap-shot{flex-basis:min(94%,100%) !important}
+  .home-chair{grid-template-columns:1fr}
+  .hero h1,.spread .hero-title,.stage h1,.intro h1,.copy h1{font-size:clamp(30px,8vw,40px) !important}
+}
+
+.rail-dots a:target,.rail-nums a:target,.rail-dots a.is-active,.rail-nums a.is-active,.rail-btn.is-active{background:var(--crimson,#5A1822);color:#F8F1E8;border-color:transparent}
+.rail-dots a,.rail-nums a,.rail-btn{border-color:rgba(90,24,34,.35)}
+
+.rail-dots a.is-active,.rail-nums a.is-active,.rail-btn.is-active{
+  font-weight:600;
+  box-shadow:inset 0 -2px 0 currentColor;
+}
+/* active fill */
+.rail-dots a.is-active,.rail-nums a.is-active{background:var(--crimson,#5A1822);color:#F8F1E8;border-color:transparent;box-shadow:none}
 </style>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="index.html"><span class="seal"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/logo-circle.webp" alt=""></span><div><div class="zh">脊骨神经运动医学委员会-中国区分会</div><div class="en-sub">NCSC-CHINA · FICS Official Member</div></div></a><nav class="main-nav"><a href="index.html">首页<span class="en">Home</span></a><a href="about.html">关于委员会<span class="en">About</span></a><a href="events.html" class="active">赛事保障<span class="en">Events</span></a><a href="gallery.html">现场影像<span class="en">Gallery</span></a><a href="chair.html">主席<span class="en">Chair</span></a><a href="members.html">会员<span class="en">Members</span></a><a href="contact.html">联系<span class="en">Contact</span></a></nav></header>
-<div class="page-pad"><h1>赛事保障</h1><div class="sub">Event Support</div><div class="subnav"><a href="events.html" class="active">赛事总览</a><a href="world-games.html">成都世界运动会</a><a href="national-games.html">大湾区全国运动会</a><a href="athletes.html">运动员</a></div><p class="lead-line">委员会参与综合体育赛事保障，包括 2025 年成都世界运动会与 2025 年大湾区全国运动会。</p><div class="event-grid" style="margin-top:24px"><a class="event-card" href="world-games.html"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/welcome.webp" alt="世运会" loading="lazy"><div class="body"><h3>2025 成都世界运动会</h3><p>委员会参与2025年成都世界运动会的保障，并接待了FICS 来自世界各国和地区的超过50位运动脊医。</p></div></a><a class="event-card" href="national-games.html"><div class="seal-panel seal-card"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/logo-circle.webp" alt=""><div class="seal-year">2025</div><div class="seal-title">大湾区全国运动会</div><div class="seal-en">Greater Bay Area National Games</div></div><div class="body"><h3>2025 大湾区全国运动会</h3><p>同时还参与保障了2025年大湾区全国运动会的保障。</p></div></a></div><div class="band-head"><div class="section-label">Athletes</div><h2>运动员</h2></div><div class="snap-rail athlete-rail content-rail" tabindex="0"><a class="rail-card athlete-slide compact-athlete" href="athlete-canoe.html" id="ev-a1"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/canoer.webp" alt="皮划艇 Hao Liu / Bowen Ji" loading="lazy" style="object-position:50% 18%"></div><div class="rail-meta"><span class="num">01</span><span class="zh">皮划艇 Hao Liu / Bowen Ji</span><span class="en">皮划艇</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-zou.html" id="ev-a2"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/gymnast-zou.webp" alt="体操 Jingyuan Zou · 1金2银" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">02</span><span class="zh">体操 Jingyuan Zou · 1金2银</span><span class="en">体操</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-yang-liu.html" id="ev-a3"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/gymnast-liu.webp" alt="体操 Yang Liu · 1金1银" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">03</span><span class="zh">体操 Yang Liu · 1金1银</span><span class="en">体操</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-qin.html" id="ev-a4"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/swimmer-qin.webp" alt="游泳 Haiyang Qin · 1金1银" loading="lazy" style="object-position:50% 18%"></div><div class="rail-meta"><span class="num">04</span><span class="zh">游泳 Haiyang Qin · 1金1银</span><span class="en">游泳</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-sun.html" id="ev-a5"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/swimmer-sun.webp" alt="游泳 Jiajun Sun · 1金" loading="lazy" style="object-position:50% 58%"></div><div class="rail-meta"><span class="num">05</span><span class="zh">游泳 Jiajun Sun · 1金</span><span class="en">游泳</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-zhang.html" id="ev-a6"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/swimmer-zhang.webp" alt="游泳 Yufei Zhang" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">06</span><span class="zh">游泳 Yufei Zhang</span><span class="en">游泳</span></div></a></div><div class="rail-nums"><a class="rail-num" href="#ev-a1">01</a><a class="rail-num" href="#ev-a2">02</a><a class="rail-num" href="#ev-a3">03</a><a class="rail-num" href="#ev-a4">04</a><a class="rail-num" href="#ev-a5">05</a><a class="rail-num" href="#ev-a6">06</a></div><p style="margin-top:14px;font-size:13px"><a href="athletes.html">运动员一览</a></p><div class="band-head"><div class="section-label">Field Collections</div><h2>影像集合</h2></div><p class="collection-lede">现场影像按集合整理。左右滑动浏览，点击进入集合。</p><div class="snap-rail content-rail" tabindex="0"><a class="rail-card" href="collection-world-games.html" id="mini-01"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/img7162.webp" alt="2025 成都世界运动会 · FICS 保障团队" loading="lazy"></div><div class="rail-meta"><span class="num">01</span><span class="zh">世界运动会现场</span><span class="en">World Games Chengdu</span><span class="count">5 幅</span></div></a><a class="rail-card" href="collection-village.html" id="mini-02"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/welcome.webp" alt="运动员村 WELCOME" loading="lazy"></div><div class="rail-meta"><span class="num">02</span><span class="zh">运动员村与五环</span><span class="en">Athletes Village &amp; Rings</span><span class="count">3 幅</span></div></a><a class="rail-card" href="collection-fics.html" id="mini-03"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/img4713.webp" alt="FICS · 世界运动会现场" loading="lazy"></div><div class="rail-meta"><span class="num">03</span><span class="zh">FICS 合影</span><span class="en">FICS Group Photos</span><span class="count">4 幅</span></div></a></div><div class="rail-dots"><a class="rail-dot" href="#mini-01">世界运动会现场</a><a class="rail-dot" href="#mini-02">运动员村与五环</a><a class="rail-dot" href="#mini-03">FICS 合影</a></div></div>
+<div class="page-pad"><h1>赛事保障</h1><div class="sub">Event Support</div><div class="subnav"><a href="events.html" class="active">赛事总览</a><a href="world-games.html">成都世界运动会</a><a href="national-games.html">大湾区全国运动会</a><a href="athletes.html">运动员</a></div><p class="lead-line">委员会参与综合体育赛事保障，包括 2025 年成都世界运动会与 2025 年大湾区全国运动会。</p><div class="event-grid" style="margin-top:24px"><a class="event-card" href="world-games.html"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/welcome.webp" alt="世运会" loading="lazy"><div class="body"><h3>2025 成都世界运动会</h3><p>委员会参与2025年成都世界运动会的保障，并接待了FICS 来自世界各国和地区的超过50位运动脊医。</p></div></a><a class="event-card" href="national-games.html"><div class="seal-panel seal-card"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/logo-circle.webp" alt=""><div class="seal-year">2025</div><div class="seal-title">大湾区全国运动会</div><div class="seal-en">Greater Bay Area National Games</div></div><div class="body"><h3>2025 大湾区全国运动会</h3><p>同时还参与保障了2025年大湾区全国运动会的保障。</p></div></a></div><div class="band-head"><div class="section-label">Athletes</div><h2>运动员</h2></div><div class="snap-rail athlete-rail content-rail" tabindex="0"><a class="rail-card athlete-slide compact-athlete" href="athlete-canoe.html" id="ev-a1"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/canoer.webp" alt="皮划艇 Hao Liu / Bowen Ji" loading="lazy" style="object-position:50% 18%"></div><div class="rail-meta"><span class="num">01</span><span class="zh">皮划艇 Hao Liu / Bowen Ji</span><span class="en">皮划艇</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-zou.html" id="ev-a2"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/gymnast-zou.webp" alt="体操 Jingyuan Zou · 1金2银" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">02</span><span class="zh">体操 Jingyuan Zou · 1金2银</span><span class="en">体操</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-yang-liu.html" id="ev-a3"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/gymnast-liu.webp" alt="体操 Yang Liu · 1金1银" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">03</span><span class="zh">体操 Yang Liu · 1金1银</span><span class="en">体操</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-qin.html" id="ev-a4"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/swimmer-qin.webp" alt="游泳 Haiyang Qin · 1金1银" loading="lazy" style="object-position:50% 18%"></div><div class="rail-meta"><span class="num">04</span><span class="zh">游泳 Haiyang Qin · 1金1银</span><span class="en">游泳</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-sun.html" id="ev-a5"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/swimmer-sun.webp" alt="游泳 Jiajun Sun · 1金" loading="lazy" style="object-position:50% 58%"></div><div class="rail-meta"><span class="num">05</span><span class="zh">游泳 Jiajun Sun · 1金</span><span class="en">游泳</span></div></a><a class="rail-card athlete-slide compact-athlete" href="athlete-zhang.html" id="ev-a6"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/swimmer-zhang.webp" alt="游泳 Yufei Zhang" loading="lazy" style="object-position:50% 22%"></div><div class="rail-meta"><span class="num">06</span><span class="zh">游泳 Yufei Zhang</span><span class="en">游泳</span></div></a></div><div class="rail-nums"><a class="rail-num rail-btn" href="#ev-a1">01</a><a class="rail-num rail-btn" href="#ev-a2">02</a><a class="rail-num rail-btn" href="#ev-a3">03</a><a class="rail-num rail-btn" href="#ev-a4">04</a><a class="rail-num rail-btn" href="#ev-a5">05</a><a class="rail-num rail-btn" href="#ev-a6">06</a></div><p style="margin-top:14px;font-size:13px"><a href="athletes.html">运动员一览</a></p><div class="band-head"><div class="section-label">Field Collections</div><h2>影像集合</h2></div><p class="collection-lede">现场影像按集合整理。左右滑动浏览，点击进入集合。</p><div class="snap-rail content-rail" tabindex="0"><a class="rail-card" href="collection-world-games.html" id="mini-01"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/img7162.webp" alt="2025 成都世界运动会 · FICS 保障团队" loading="lazy"></div><div class="rail-meta"><span class="num">01</span><span class="zh">世界运动会现场</span><span class="en">World Games Chengdu</span><span class="count">5 幅</span></div></a><a class="rail-card" href="collection-village.html" id="mini-02"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/welcome.webp" alt="运动员村 WELCOME" loading="lazy"></div><div class="rail-meta"><span class="num">02</span><span class="zh">运动员村与五环</span><span class="en">Athletes Village &amp; Rings</span><span class="count">3 幅</span></div></a><a class="rail-card" href="collection-fics.html" id="mini-03"><div class="rail-photo"><img src="https://cdn.jsdelivr.net/gh/haoyun-zl/ncsc-china-previews@gh-pages/assets/img4713.webp" alt="FICS · 世界运动会现场" loading="lazy"></div><div class="rail-meta"><span class="num">03</span><span class="zh">FICS 合影</span><span class="en">FICS Group Photos</span><span class="count">4 幅</span></div></a></div><div class="rail-dots"><a class="rail-dot rail-btn" href="#mini-01">世界运动会现场</a><a class="rail-dot rail-btn" href="#mini-02">运动员村与五环</a><a class="rail-dot rail-btn" href="#mini-03">FICS 合影</a></div></div>
 <footer class="site-footer"><span>NCSC-CHINA · Official Member of FICS</span><span><a href="mailto:fresh200@163.com">fresh200@163.com</a></span><span>National Council of Sports Chiropractic-China</span></footer>
+
+<script>
+(function(){
+  function bindRail(rail){
+    var n = rail.nextElementSibling;
+    while(n && !(n.classList && (n.classList.contains('rail-dots') || n.classList.contains('rail-nums')))){
+      n = n.nextElementSibling;
+    }
+    var dots = n ? Array.prototype.slice.call(n.querySelectorAll('a')) : [];
+    var cards = Array.prototype.slice.call(rail.querySelectorAll('.rail-card, .snap-shot'));
+    function setActive(i){
+      dots.forEach(function(d, idx){
+        if(idx === i){ d.classList.add('is-active'); d.setAttribute('aria-current','true'); }
+        else { d.classList.remove('is-active'); d.removeAttribute('aria-current'); }
+      });
+    }
+    function nearest(){
+      var left = rail.scrollLeft, best = 0, bestDist = 1e9;
+      cards.forEach(function(c, i){
+        var dist = Math.abs(c.offsetLeft - left);
+        if(dist < bestDist){ bestDist = dist; best = i; }
+      });
+      setActive(best);
+    }
+    dots.forEach(function(d, i){ d.addEventListener('click', function(){ setActive(i); }); });
+    rail.addEventListener('scroll', function(){
+      window.clearTimeout(rail._t);
+      rail._t = window.setTimeout(nearest, 60);
+    }, {passive:true});
+    nearest();
+  }
+  document.querySelectorAll('.snap-rail').forEach(bindRail);
+})();
+</script>
 </body></html>
